@@ -7,15 +7,15 @@ load_dotenv()
 
 mcp = FastMCP("mcp-scalekit")
 
-TOOL_ENV_URL = os.getenv("TOOL_ENV_URL", "")
-TOOL_CLIENT_ID = os.getenv("TOOL_CLIENT_ID", "")
-TOOL_CLIENT_SECRET = os.getenv("TOOL_CLIENT_SECRET", "")
+SCALEKIT_ENVIRONMENT_URL = os.getenv("SCALEKIT_ENVIRONMENT_URL", "")
+SCALEKIT_CLIENT_ID = os.getenv("SCALEKIT_CLIENT_ID", "")
+SCALEKIT_CLIENT_SECRET = os.getenv("SCALEKIT_CLIENT_SECRET", "")
 TOOL_IDENTIFIER = os.getenv("TOOL_IDENTIFIER", "")
 
 
 
 def get_connect_client():
-    client = scalekit_sdk.ScalekitClient(TOOL_ENV_URL, TOOL_CLIENT_ID, TOOL_CLIENT_SECRET)
+    client = scalekit_sdk.ScalekitClient(SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET)
     return client.actions
 
 
