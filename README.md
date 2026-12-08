@@ -1,6 +1,6 @@
 # mcp-scalekit
 
-A [FastMCP](https://github.com/jlowin/fastmcp) server that exposes Notion actions via the [Scalekit](https://scalekit.com) Actions SDK. It allows AI agents and MCP clients to interact with Notion pages on behalf of a connected user — without managing OAuth tokens directly.
+A [FastMCP](https://github.com/jlowin/fastmcp) server that exposes Notion actions via [Scalekit](https://scalekit.com). It allows AI agents and MCP clients to interact with Notion pages on behalf of a connected user — without managing OAuth tokens directly.
 
 ## Tools
 
@@ -13,10 +13,10 @@ A [FastMCP](https://github.com/jlowin/fastmcp) server that exposes Notion action
 
 ## How it works
 
-This server uses the Scalekit Actions SDK to execute Notion tools on behalf of a configured user identifier. Scalekit handles OAuth token management, so no access tokens are stored or managed in this project.
+This server uses Scalekit to execute Notion tools on behalf of a configured user identifier. Scalekit handles OAuth token management, so no access tokens are stored or managed in this project.
 
 ```
-MCP Client → FastMCP Server → Scalekit Actions SDK → Notion API
+MCP Client → FastMCP Server → Scalekit SDK → Notion API
 ```
 
 ## Setup
@@ -36,16 +36,16 @@ cp .env.example .env
 ```
 
 ```env
-TOOL_ENV_URL=https://your-env.scalekit.cloud
-TOOL_CLIENT_ID=skc_...
-TOOL_CLIENT_SECRET=your_client_secret
+SCALEKIT_ENVIRONMENT_URL=https://your-env.scalekit.cloud
+SCALEKIT_CLIENT_ID=skc_...
+SCALEKIT_CLIENT_SECRET=your_client_secret
 TOOL_IDENTIFIER=your-user-id
 TOOL_CONNECTION_NAME=notion-xxxxxxxx
 ```
 
-- **`TOOL_ENV_URL`** — Your Scalekit environment URL
-- **`TOOL_CLIENT_ID`** — Scalekit OAuth client ID
-- **`TOOL_CLIENT_SECRET`** — Scalekit OAuth client secret
+- **`SCALEKIT_ENVIRONMENT_URL`** — Your Scalekit environment URL
+- **`SCALEKIT_CLIENT_ID`** — Scalekit OAuth client ID
+- **`SCALEKIT_CLIENT_SECRET`** — Scalekit OAuth client secret
 - **`TOOL_IDENTIFIER`** — Unique identifier for the connected user (e.g. email or user ID)
 - **`TOOL_CONNECTION_NAME`** — The Scalekit connection key for Notion (found in your Scalekit dashboard)
 
